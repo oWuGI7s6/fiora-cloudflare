@@ -1,0 +1,15 @@
+name = "fiora-cloudflare"
+main = "src/worker.ts"
+compatibility_date = "2025-01-15"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "CHAT"
+class_name = "ChatRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom"]
